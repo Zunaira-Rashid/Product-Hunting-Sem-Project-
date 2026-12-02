@@ -1,0 +1,127 @@
+======================================================================
+  SMART HUNT — Module 4.3: Niche Clustering Report
+======================================================================
+
+
+  ALGORITHM
+  ----------------------------------------
+  Algorithm  : K-Means Clustering
+  Library    : scikit-learn (sklearn.cluster.KMeans)
+  Best K     : 5 clusters
+  Random seed: 42 (reproducible)
+  Scaling    : StandardScaler (mean=0, std=1)
+
+
+  FEATURES USED
+  ----------------------------------------
+  - discounted_price
+  - profit_margin_pct
+  - demand_score
+  - competition_score
+  - rating
+  - winning_score
+
+
+  K SELECTION — RESULTS
+  ----------------------------------------
+    K       Inertia    Silhouette
+  ---  ------------  ------------
+    2         6,614        0.2024
+    3         5,329        0.2765
+    4         4,311        0.2936
+    5         3,365        0.3421 ← BEST
+    6         2,828        0.3068
+    7         2,515        0.2708
+    8         2,281        0.2514
+    9         2,070        0.2606
+   10         1,888        0.2660
+
+
+  FINAL MODEL EVALUATION
+  ----------------------------------------
+  Silhouette Score  : 0.3421  (range -1 to 1; closer to 1 = better)
+  Davies-Bouldin    : 0.9088  (range 0+; closer to 0 = better)
+
+
+  CLUSTER PROFILES
+  ----------------------------------------
+
+  Cluster 0 — 'Mixed Niche 1'
+    Products         : 859
+    Avg Price        : Rs. 1951.71
+    Avg Margin       : 3.64%
+    Avg Demand Score : 0.0290
+    Avg Competition  : 0.1100
+    Avg Rating       : 4.18
+    Avg Win Score    : 46.58
+
+  Cluster 1 — 'Weak Niche'
+    Products         : 313
+    Avg Price        : Rs. 583.60
+    Avg Margin       : -47.55%
+    Avg Demand Score : 0.0100
+    Avg Competition  : 0.0920
+    Avg Rating       : 3.78
+    Avg Win Score    : 40.32
+
+  Cluster 2 — 'Weak Niche'
+    Products         : 38
+    Avg Price        : Rs. 386.50
+    Avg Margin       : -29.34%
+    Avg Demand Score : 0.0150
+    Avg Competition  : 0.9500
+    Avg Rating       : 4.26
+    Avg Win Score    : 60.53
+
+  Cluster 3 — 'Customer Favourite'
+    Products         : 34
+    Avg Price        : Rs. 1546.88
+    Avg Margin       : 2.02%
+    Avg Demand Score : 0.4890
+    Avg Competition  : 0.0530
+    Avg Rating       : 4.16
+    Avg Win Score    : 59.05
+
+  Cluster 4 — 'Premium Products'
+    Products         : 106
+    Avg Price        : Rs. 23926.59
+    Avg Margin       : 27.65%
+    Avg Demand Score : 0.0350
+    Avg Competition  : 0.0100
+    Avg Rating       : 4.19
+    Avg Win Score    : 46.74
+
+
+  NICHE LABEL RULES
+  ----------------------------------------
+  Labels assigned by comparing cluster means to global averages:
+  Golden Niche            : high margin + high demand + low competition
+  High Margin Low Comp.   : high margin + low competition + low demand
+  High Demand Low Margin  : high demand + low margin
+  Premium Products        : high price + high margin
+  Customer Favourite      : high rating + high demand
+  Weak Niche              : low margin + low demand (avoid)
+  Mixed Niche             : no clear dominant pattern
+
+
+  CHARTS GENERATED (Module 4.3)
+  ----------------------------------------
+  16_elbow_and_silhouette.png   — Elbow curve + Silhouette score vs K
+  17_pca_cluster_scatter.png    — 2D PCA scatter coloured by cluster
+  18_cluster_sizes.png          — Bar chart: products per niche
+  19_cluster_radar_chart.png    — Radar chart: cluster profiles
+  20_winning_score_per_niche.png — Boxplot: winning score per niche
+  21_margin_vs_demand_by_niche.png — Scatter: margin vs demand by niche
+
+
+  PCA VARIANCE EXPLAINED
+  ----------------------------------------
+  Component 1 : 33.86%
+  Component 2 : 24.64%
+  Total       : 58.50%
+  (PCA used only for visualization, not for clustering)
+
+
+======================================================================
+  END OF CLUSTERING REPORT
+======================================================================
